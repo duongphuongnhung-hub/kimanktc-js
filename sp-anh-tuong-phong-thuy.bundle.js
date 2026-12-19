@@ -3,7 +3,6 @@ var B='https://www.kimanktc.com/';
 var KH=B+'khoa-hoc-luan-sim-bat-cuc-linh-so-kim-tam-cat';
 var NHOM=[
 ['S\u1ea2N PH\u1ea8M V\u00c0 D\u1ecaCH V\u1ee4',[
-['Kh\u00f3a h\u1ecdc lu\u1eadn sim B\u00e1t C\u1ef1c Linh S\u1ed1','khoa-hoc-luan-sim-bat-cuc-linh-so-kim-tam-cat'],
 ['Sim Linh S\u1ed1 Th\u01b0\u1ee3ng L\u01b0u','sim-linh-so-thuong-luu-kim-tam-cat'],
 ['S\u1ed1 t\u00e0i kho\u1ea3n Th\u1ee7 T\u00e0i','so-tai-khoan-thu-tai-kim-tam-cat'],
 ['Tr\u1ea5n Bi\u1ec3n S\u1ed1 Nh\u00e0','tran-so-nha-kim-tam-cat'],
@@ -31,6 +30,7 @@ st.textContent=
 '.kdd-p h6{margin:8px 12px 4px;font:700 12px/1.4 "Noto Sans",Arial,sans-serif;letter-spacing:.12em;color:#9a6b22;white-space:nowrap}'+
 '.kdd-p a{display:block;padding:9px 12px;margin:0;border:0;border-radius:8px;color:#07306f!important;font:500 16px/1.4 "Noto Sans",Arial,sans-serif;white-space:nowrap;text-decoration:none}'+
 '.kdd-p a:hover{background:#fff4d9;color:#9a6b22!important}'+
+'.mh .kh6{padding:12px 4px 2px;font:700 12px/1.4 Arial,sans-serif;letter-spacing:.12em;color:#e8c070}.mh a.kdm{padding-left:16px}'+
 'header.mo nav{max-height:calc(100vh - 76px);overflow-y:auto}'+
 'header.mo nav .kdd{display:block}'+
 'header.mo nav .kdd>.kdd-t{display:none}'+
@@ -40,11 +40,39 @@ st.textContent=
 'header.mo nav .kdd-p a{color:#fff!important;font-size:17px;padding:13px 4px 13px 14px;border-radius:0;border-bottom:1px solid #ffffff1f;white-space:normal}'+
 'header.mo nav .kdd-p a:hover{background:transparent;color:#ffe08a!important}';
 document.head.appendChild(st);}
+function chuan(){
+var HOME=B,navs=document.querySelectorAll('header nav, .mh');
+for(var n=0;n<navs.length;n++){var nv=navs[n];
+ var L=nv.querySelectorAll('a');
+ for(var i=0;i<L.length;i++){var a=L[i];if(a.closest('.kdd-p'))continue;var h=a.getAttribute('href')||'';
+  if(/#(nhan-tu-van|dich-vu|chia-se)$/.test(h)){a.parentNode.removeChild(a);continue;}
+  if(/#ve-kim-an$|\/kim-an-la-ai$/.test(h))a.setAttribute('href',B+'kim-an-la-ai');
+  else if(/#ve-kim-tam-cat$|\/kim-tam-cat$/.test(h))a.setAttribute('href',B+'kim-tam-cat');
+  else if(/^https:\/\/(www\.)?kimanktc\.com\/?$/.test(h))a.setAttribute('href',HOME);
+  else if(/#(lien-he|dang-ky)$/.test(h))a.setAttribute('href',B+'#nhan-tu-van');
+  if(/#san-pham$/.test(h)&&!a.getAttribute('data-ka'))a.textContent='S\u1ea3n ph\u1ea9m v\u00e0 d\u1ecbch v\u1ee5';
+ }
+ var has=false,L2=nv.querySelectorAll('a');for(var j=0;j<L2.length;j++){if(L2[j].getAttribute('href')===HOME)has=true;}
+ if(!has&&L2.length&&!nv.getAttribute('data-kh')){nv.setAttribute('data-kh','1');var c=L2[0].cloneNode(true);c.setAttribute('href',HOME);c.textContent='Trang ch\u1ee7';c.removeAttribute('data-ka');nv.insertBefore(c,L2[0]);}
+}
+var bt=document.querySelectorAll('header a.btn');for(var k=0;k<bt.length;k++){var hb=bt[k].getAttribute('href')||'';if(/#(lien-he|dang-ky)$/.test(hb))bt[k].setAttribute('href',B+'#nhan-tu-van');}
+}
 function lam(){
-var as=document.querySelectorAll('header nav a, nav a');
+chuan();
+var as=document.querySelectorAll('header nav a, nav a, .mh a');
 for(var i=0;i<as.length;i++){
  var a=as[i];if(a.getAttribute('data-ka'))continue;
  var h=a.getAttribute('href')||'';
+ var mh=a.closest&&a.closest('.mh');
+ if(mh){a.setAttribute('data-ka','1');
+  if(/#khoa-hoc$/.test(h)){a.setAttribute('href',KH);continue;}
+  if(/#san-pham$/.test(h)){var ref=a;
+   for(var g2=0;g2<NHOM.length;g2++){
+    var hd=document.createElement('div');hd.className='kh6';hd.textContent=NHOM[g2][0];ref.parentNode.insertBefore(hd,ref.nextSibling);ref=hd;
+    for(var k2=0;k2<NHOM[g2][1].length;k2++){var c=a.cloneNode(true);c.setAttribute('data-ka','1');c.className=(c.className?c.className+' ':'')+'kdm';c.href=B+NHOM[g2][1][k2][1];c.textContent=NHOM[g2][1][k2][0];ref.parentNode.insertBefore(c,ref.nextSibling);ref=c;}
+   }
+   a.parentNode.removeChild(a);}
+  continue;}
  if(/#khoa-hoc$/.test(h)&&/Kh\u00f3a h\u1ecdc/.test(a.textContent)){a.setAttribute('data-ka','1');a.setAttribute('href',KH);continue;}
  if(/#san-pham$/.test(h)&&/S\u1ea3n ph\u1ea9m/.test(a.textContent)){
   a.setAttribute('data-ka','1');
