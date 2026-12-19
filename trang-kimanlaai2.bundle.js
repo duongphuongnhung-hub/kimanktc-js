@@ -107,3 +107,32 @@ er.style.color='#ffe08a';er.textContent='Đang gửi…';
 fetch("https://script.google.com/macros/s/AKfycbxcOudBKkuJfm2_bCAF1EiNiBBCRT2h6oYKovax0S21jhP15X0sBYB1TjwyaPcs8rr8Pw/exec",{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({ten:t,sdt:s,chuDe:'Kim An là ai',loiNhan:'',trang:location.href})}).then(function(){er.innerHTML='Đã nhận! Kim An sẽ liên hệ anh chị sớm nhất.'+'<a href="https://zalo.me/0945331866" target="_blank" rel="noopener" style="display:block;margin-top:14px;padding:14px 18px;border:2px solid #c99a3c;border-radius:14px;background:#fff8e6;color:#07306f;font-weight:700;font-size:15px;line-height:1.5;text-align:center;text-decoration:none">Nếu anh chị cần gấp, hãy liên hệ trực tiếp với Kim An qua Zalo <span style="white-space:nowrap">0945331866 →</span></a>';f.reset()}).catch(function(){er.style.color='#B3261E';er.textContent='Chưa gửi được, anh chị nhắn Zalo 0945 331 866 giúp Kim An nhé.'})})}
 function ch(){var h=host.scrollHeight;var b=host.closest('.com-section');if(!b)return;var px=h+'px';b.style.height=px;[].forEach.call(b.querySelectorAll('.com-html-box,.frame-html-box'),function(e){e.style.height=px})}
 try{new ResizeObserver(ch).observe(host)}catch(e){setInterval(ch,500)}ch();})();
+(function(){
+if(window.__kaFast)return;window.__kaFast=1;
+var B='https://www.kimanktc.com/';
+var S=document.querySelector('script[src*="kimanktc-js@"]');
+var CDN=S?S.src.replace(/[^\/]*$/,''):'';
+var P={'':'trangchu3','kim-an-la-ai':'trang-kimanlaai2','kim-tam-cat':'trang-kimtamcat2',
+'khoa-hoc-luan-sim-bat-cuc-linh-so-kim-tam-cat':'sp-khoa-hoc-luan-sim'};
+var SL=['sim-linh-so-thuong-luu','so-tai-khoan-thu-tai','tran-so-nha','tran-bien-so-xe','mat-cach-thuc-van','mat-cach-phu-vuong','anh-tuong-phong-thuy','sach-bat-cuc-linh-so','nu-than-huong','bot-than-huong','nhang-co-moc-huong','that-bao-minh-chau'];
+SL.forEach(function(s){P[s+'-kim-tam-cat']='sp-'+s});
+var here=location.pathname.replace(/^\/|\/$/g,'');
+var done={};
+function pf(u,as){if(done[u])return;done[u]=1;var l=document.createElement('link');l.rel='prefetch';if(as)l.as=as;l.href=u;document.head.appendChild(l)}
+function bundle(k){return P[k]!==undefined&&CDN?CDN+P[k]+'.bundle.js':''}
+var urls=Object.keys(P).filter(function(k){return k!==here}).map(function(k){return B+k});
+/* Chrome: tải sẵn và dựng sẵn trang đích, bấm là sang ngay */
+try{if(HTMLScriptElement.supports&&HTMLScriptElement.supports('speculationrules')){
+var sr=document.createElement('script');sr.type='speculationrules';
+sr.textContent=JSON.stringify({prefetch:[{source:'list',urls:urls,eagerness:'eager'}],prerender:[{source:'list',urls:urls,eagerness:'moderate'}]});
+document.head.appendChild(sr)}}catch(e){}
+/* Mọi trình duyệt: đi trước một bước, tải sẵn mã của trang đích */
+function warm(a){if(!a||!a.href||a.href.indexOf(B)!==0)return;var k=a.href.slice(B.length).replace(/[?#].*$/,'').replace(/\/$/,'');pf(a.href);var b=bundle(k);if(b)pf(b,'script')}
+['touchstart','mouseover','focusin'].forEach(function(ev){document.addEventListener(ev,function(e){var a=e.target&&e.target.closest&&e.target.closest('a');warm(a)},{passive:true,capture:true})});
+function idle(){var c=navigator.connection||{};if(c.saveData||/(^|-)2g$/.test(c.effectiveType||''))return;
+var q=Object.keys(P).filter(function(k){return k!==here}),i=0;
+(function next(){if(i>=q.length)return;var k=q[i++];var b=bundle(k);if(b)pf(b,'script');setTimeout(next,250)})()}
+if(document.readyState==='complete')setTimeout(idle,1200);else window.addEventListener('load',function(){setTimeout(idle,1200)});
+/* chuyển trang mượt, không nháy trắng */
+if(!document.getElementById('ka-vt')){var st=document.createElement('style');st.id='ka-vt';st.textContent='@view-transition{navigation:auto}::view-transition-group(root){animation-duration:.12s}';document.head.appendChild(st)}
+})();
