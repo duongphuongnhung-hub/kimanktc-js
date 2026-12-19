@@ -30,15 +30,17 @@ st.textContent=
 '.kdd-p h6{margin:8px 12px 4px;font:700 12px/1.4 "Noto Sans",Arial,sans-serif;letter-spacing:.12em;color:#9a6b22;white-space:nowrap}'+
 '.kdd-p a{display:block;padding:9px 12px;margin:0;border:0;border-radius:8px;color:#07306f!important;font:500 16px/1.4 "Noto Sans",Arial,sans-serif;white-space:nowrap;text-decoration:none}'+
 '.kdd-p a:hover{background:#fff4d9;color:#9a6b22!important}'+
-'.mh .kh6{padding:12px 4px 2px;font:700 12px/1.4 Arial,sans-serif;letter-spacing:.12em;color:#e8c070}.mh a.kdm{padding-left:16px}'+
-'header.mo nav{max-height:calc(100vh - 76px);overflow-y:auto}'+
-'header.mo nav .kdd{display:block}'+
-'header.mo nav .kdd>.kdd-t{display:none}'+
-'header.mo nav .kdd-p{display:block;position:static;padding:0;min-width:0}'+
-'header.mo nav .kdd-p>div{background:transparent;border:0;box-shadow:none;border-radius:0;padding:0;max-height:none;overflow:visible}'+
-'header.mo nav .kdd-p h6{margin:14px 4px 2px;color:#e8c070;font-size:13px}'+
-'header.mo nav .kdd-p a{color:#fff!important;font-size:17px;padding:13px 4px 13px 14px;border-radius:0;border-bottom:1px solid #ffffff1f;white-space:normal}'+
-'header.mo nav .kdd-p a:hover{background:transparent;color:#ffe08a!important}';
+'.mh .kh6{margin-top:22px;padding:16px 4px 6px;border-top:1px solid #c99a3c66;font:700 12.5px/1.4 Arial,sans-serif;letter-spacing:.14em;color:#e8c070}.mh a:not(.kdm){font-weight:700}.mh a.kdm{font-weight:400;font-size:15.5px;padding-left:22px;opacity:.92}'+
+'#spk header.mo nav{max-height:calc(100vh - 76px);overflow-y:auto}'+
+'#spk header.mo nav .kdd{display:block}'+
+'#spk header.mo nav .kdd>.kdd-t{display:none}'+
+'#spk header.mo nav .kdd-p{display:block;position:static;padding:0;min-width:0}'+
+'#spk header.mo nav .kdd-p>div{background:transparent;border:0;box-shadow:none;border-radius:0;padding:0;max-height:none;overflow:visible}'+
+'#spk header.mo nav>a{font-weight:700!important;font-size:18px!important}'+
+'#spk header.mo nav .kdd-p h6{margin:26px 4px 6px;padding-top:16px;border-top:1px solid #c99a3c80;color:#e8c070;font-size:12.5px;letter-spacing:.14em}'+
+'#spk header.mo nav .kdd-p a{position:relative;color:#d9e3f5!important;font-weight:400!important;font-size:16px;padding:12px 4px 12px 24px;border-radius:0;border-bottom:1px solid #ffffff14;white-space:normal}'+
+'#spk header.mo nav .kdd-p a:before{content:"\u203a";position:absolute;left:8px;top:50%;transform:translateY(-52%);color:#e8c070;font-size:20px;line-height:1}'+
+'#spk header.mo nav .kdd-p a:hover{background:transparent;color:#ffe08a!important}';
 document.head.appendChild(st);}
 function chuan(){
 var HOME=B,navs=document.querySelectorAll('header nav, .mh');
